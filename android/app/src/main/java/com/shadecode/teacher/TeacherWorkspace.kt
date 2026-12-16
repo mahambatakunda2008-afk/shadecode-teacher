@@ -373,7 +373,7 @@ private fun AnnouncementsTab(
         Text("Post to ${group.name}", color = TeacherInk, fontWeight = FontWeight.SemiBold)
         OutlinedTextField(title, onTitle, modifier = Modifier.fillMaxWidth().padding(top = 8.dp), label = { Text("Announcement title") }, singleLine = true)
         OutlinedTextField(body, onBody, modifier = Modifier.fillMaxWidth().padding(top = 8.dp), label = { Text("Message") }, minLines = 3)
-        Button(onClick = onPublish, enabled = !busy && title.isNotBlank() && body.isNotBlank(), modifier = Modifier.padding(top = 8.dp)) {
+        Button(onClick = onPublish, enabled = !busy && title.trim().length >= 3 && body.trim().isNotEmpty() && body.length <= 8000, modifier = Modifier.padding(top = 8.dp)) {
             Text("Publish to class")
         }
         Text("Recent announcements", color = TeacherInk, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 18.dp, bottom = 8.dp))
