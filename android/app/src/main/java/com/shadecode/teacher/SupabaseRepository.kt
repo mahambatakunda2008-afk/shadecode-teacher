@@ -123,12 +123,12 @@ class SupabaseRepository(context: Context) {
             refreshToken = response.getString("refresh_token"),
             expiresAtEpochSeconds = response.optLong("expires_at", System.currentTimeMillis() / 1000L + response.optLong("expires_in", 3600L))
         )
-        vault.save(session)
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { vault.save(session) }
         return session
     }
 
     suspend fun restoreSession(): UserSession? {
-        val stored = vault.read() ?: return null
+        val stored = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { vault.read() } ?: return null
         if (stored.expiresAtEpochSeconds > System.currentTimeMillis() / 1000L + 90L) return stored
         return try {
             val response = request(
@@ -144,10 +144,10 @@ class SupabaseRepository(context: Context) {
                 refreshToken = response.optString("refresh_token", stored.refreshToken),
                 expiresAtEpochSeconds = response.optLong("expires_at", System.currentTimeMillis() / 1000L + response.optLong("expires_in", 3600L))
             )
-            vault.save(renewed)
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { vault.save(renewed) }
             renewed
         } catch (_: Exception) {
-            vault.clear()
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { vault.clear() }
             null
         }
     }
@@ -190,9 +190,9 @@ class SupabaseRepository(context: Context) {
 
     suspend fun signOut(session: UserSession?) {
         try {
-            if (session != null) request("/auth/v1/logout", "POST", token = session.accessToken)
+            if (session != null) runCatching { http("/auth/v1/logout", "POST", null, session.accessToken) }
         } finally {
-            vault.clear()
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { vault.clear() }
         }
     }
 
