@@ -137,7 +137,7 @@ fun TeacherWorkspace(
             }
 
             TabRow(selectedTabIndex = tab, modifier = Modifier.padding(top = 14.dp)) {
-                listOf("Classes", "Messages", "Announcements").forEachIndexed { index, label ->
+                listOf("Classes", "Messages", "Attendance", "Announcements").forEachIndexed { index, label ->
                     Tab(selected = tab == index, onClick = { tab = index }, text = { Text(label) })
                 }
             }
@@ -182,6 +182,13 @@ fun TeacherWorkspace(
                             }
                         },
                         onBack = { selectedConversation = null; messages = emptyList() }
+                    )
+                    2 -> TeacherAttendancePanel(
+                        session = session,
+                        group = selectedGroup,
+                        learners = learners,
+                        repository = repository,
+                        onError = { error = it }
                     )
                     else -> AnnouncementsTab(
                         group = selectedGroup,
