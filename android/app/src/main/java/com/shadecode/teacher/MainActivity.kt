@@ -106,19 +106,9 @@ private fun ProductApp() {
                         }
                     }
                 )
-                else -> WorkspaceScreen(
-                    email = session!!.email,
+                else -> TeacherWorkspace(
+                    session = session!!,
                     institutions = institutions,
-                    error = error,
-                    onRetry = {
-                        scope.launch {
-                            busy = true
-                            error = null
-                            try { refreshMemberships(session!!) }
-                            catch (e: Exception) { error = e.message ?: "Unable to refresh access." }
-                            finally { busy = false }
-                        }
-                    },
                     onSignOut = {
                         scope.launch {
                             busy = true
