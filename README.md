@@ -19,4 +19,7 @@ Never commit service-role keys, secret API keys, FCM service accounts, signing k
 Open the android directory in Android Studio, or run gradle :app:assembleDebug from that directory. Java 17 and Gradle 8.13 are used.
 
 ## Status
-The native project foundation is committed. Secure authentication, institution-aware data access and real workflows follow in the next milestones. Compilation is not claimed until CI reports a successful build.
+
+Secure sign-in and encrypted Android session persistence are implemented. The app discovers active school memberships and only exposes the teacher/tutor entry point. Class, learner, messaging and attendance workflows are the next milestone.
+
+The native foundation is committed. Android CI is responsible for build verification; no successful compile is claimed until the workflow completes.
