@@ -21,3 +21,9 @@ jobs:
       - name: Assemble debug APK
         working-directory: android
         run: gradle :app:assembleDebug
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadecode-teacher-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
