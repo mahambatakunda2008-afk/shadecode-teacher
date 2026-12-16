@@ -10,7 +10,7 @@ val supabaseUrl = providers.gradleProperty("SUPABASE_URL")
 val publishableKey = providers.gradleProperty("SUPABASE_PUBLISHABLE_KEY")
     .orElse(providers.environmentVariable("SUPABASE_PUBLISHABLE_KEY"))
     .orElse(providers.environmentVariable("NEXT_PUBLIC_SUPABASE_ANON_KEY"))
-    .orElse("")
+    .orElse("sb_publishable_4TEqoJPGcrswIebB-VNMWg_at0lAzmz")
     .get()
 android {
     namespace = "com.shadecode.teacher"
