@@ -1,4 +1,4 @@
-package com.shadecode.teacher__
+package com.shadecode.teacher
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
