@@ -3,8 +3,13 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+val supabaseUrl = providers.gradleProperty("SUPABASE_URL")
+    .orElse(providers.environmentVariable("NEXT_PUBLIC_SUPABASE_URL"))
+    .orElse("https://zczdtffwzkctkxwmvalb.supabase.co")
+    .get()
 val publishableKey = providers.gradleProperty("SUPABASE_PUBLISHABLE_KEY")
     .orElse(providers.environmentVariable("SUPABASE_PUBLISHABLE_KEY"))
+    .orElse(providers.environmentVariable("NEXT_PUBLIC_SUPABASE_ANON_KEY"))
     .orElse("")
     .get()
 android {
@@ -16,7 +21,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
-        buildConfigField("String", "SUPABASE_URL", "\"https://zczdtffwzkctkxwmvalb.supabase.co\"")
+        buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
         buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"$publishableKey\"")
     }
     buildFeatures { compose = true; buildConfig = true }
