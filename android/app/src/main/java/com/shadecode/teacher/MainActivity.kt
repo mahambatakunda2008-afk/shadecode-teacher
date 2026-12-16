@@ -69,7 +69,7 @@ private fun ProductApp() {
     var error by remember { mutableStateOf<String?>(null) }
 
     suspend fun refreshMemberships(active: UserSession) {
-        institutions = repository.loadMemberships(active).filter { it.role in "teacher" to "tutor" }
+        institutions = repository.loadMemberships(active).filter { it.role in setOf("teacher", "tutor") }
     }
 
     LaunchedEffect(Unit) {
