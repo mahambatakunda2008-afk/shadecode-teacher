@@ -217,7 +217,8 @@ class SupabaseRepository(context: Context) {
             connectTimeout = 15_000
             readTimeout = 20_000
             setRequestProperty("apikey", apiKey)
-            setRequestProperty("Authorization", "Bearer ${token ?: apiKey}")
+            if (token != null) setRequestProperty("Authorization", "Bearer $token")
+            else if (apiKey.startsWith("eyJ")) setRequestProperty("Authorization", "Bearer $apiKey")
             setRequestProperty("Accept", "application/json")
             if (body != null) {
                 doOutput = true
