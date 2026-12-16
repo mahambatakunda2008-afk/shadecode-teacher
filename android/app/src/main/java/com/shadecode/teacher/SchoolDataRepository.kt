@@ -41,6 +41,15 @@ data class TeacherMessage(
     val readAt: String?
 )
 
+data class AttendanceEntry(
+    val learnerId: String,
+    val learnerName: String,
+    val status: String,
+    val note: String,
+    val sessionStatus: String,
+    val attendanceDate: String
+)
+
 data class SchoolAnnouncement(
     val id: String,
     val groupId: String?,
@@ -146,6 +155,65 @@ class SchoolDataRepository(context: Context) {
             session.accessToken
         )
         return JSONTokener(raw).nextValue().toString().trim('"')
+    }
+
+
+    suspend fun loadAttendance(
+        session: UserSession,
+        group: TeacherGroup,
+        date: String
+    ): List<AttendanceEntry> {
+        val rows = JSONArray(
+            api.http(
+                "/rest/v1/rpc/list_school_attendance",
+                "POST",
+                JSONObject()
+                    .put("p_institution_id", group.institutionId)
+                    .put("p_group_id", group.id)
+                    .put("p_from_date", date)
+                    .put("p_to_date", date),
+                session.accessToken
+            )
+        )
+        return buildList {
+            for (i in 0 until rows.length()) {
+                val row = rows.getJSONObject(i)
+                add(AttendanceEntry(
+                    learnerId = row.getString("learner_id"),
+                    learnerName = row.optString("learner_name", "Learner"),
+                    status = row.optString("attendance_status"),
+                    note = row.optString("record_note"),
+                    sessionStatus = row.optString("session_status", "draft"),
+                    attendanceDate = row.optString("attendance_date", date)
+                ))
+            }
+        }
+    }
+
+    suspend fun saveAttendance(
+        session: UserSession,
+        group: TeacherGroup,
+        date: String,
+        statuses: Map<String, String>,
+        publish: Boolean
+    ) {
+        val records = JSONArray()
+        statuses.forEach { (learnerId, status) ->
+            records.put(JSONObject().put("user_id", learnerId).put("status", status))
+        }
+        api.http(
+            "/rest/v1/rpc/save_school_attendance",
+            "POST",
+            JSONObject()
+                .put("p_institution_id", group.institutionId)
+                .put("p_group_id", group.id)
+                .put("p_attendance_date", date)
+                .put("p_records", records)
+                .put("p_subject", "")
+                .put("p_notes", "")
+                .put("p_publish", publish),
+            session.accessToken
+        )
     }
 
     suspend fun loadConversations(session: UserSession): List<TeacherConversation> {
