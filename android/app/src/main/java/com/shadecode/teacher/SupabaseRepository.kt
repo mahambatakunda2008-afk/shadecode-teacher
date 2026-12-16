@@ -206,7 +206,7 @@ class SupabaseRepository(context: Context) {
         token: String? = null
     ): JSONObject = JSONObject(http(path, method, body, token))
 
-    private suspend fun http(
+    internal suspend fun http(
         path: String,
         method: String,
         body: JSONObject?,
